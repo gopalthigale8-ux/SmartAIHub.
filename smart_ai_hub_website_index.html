@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartAI Hub — AI Services</title>
+  <meta name="description" content="SmartAI Hub — Content generation, Chatbots, Image generation, Data analysis, and Voice AI services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent1:#7c5cff; --accent2:#21d4fd; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,var(--bg),#071025 120%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:var(--max-width); margin:36px auto; padding:0 20px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800}
+    .logo span{font-weight:800}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px 16px;border-radius:12px;color:#021; font-weight:700;border:none;cursor:pointer}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px;border-radius:20px;backdrop-filter:blur(6px);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    h1{font-size:36px;margin:0 0 12px;line-height:1.05}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .hero-cta{display:flex;gap:12px;margin-top:14px}
+
+    /* service cards */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .card{background:var(--card);padding:18px;border-radius:14px}
+    .card h3{margin:6px 0 8px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* features */
+    .flex{display:flex;gap:16px;align-items:center}
+    .stats{display:flex;gap:12px;margin-top:12px}
+    .stat{background:var(--glass);padding:10px 14px;border-radius:12px}
+
+    /* pricing & contact */
+    .section{margin-top:36px}
+    .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    footer{margin:36px 0 80px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .pricing{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      nav{padding:8px 0}
+      h1{font-size:28px}
+      .pricing{grid-template-columns:1fr}
+    }
+
+    /* subtle animation */
+    .glow{animation:glow 3s ease-in-out infinite}
+    @keyframes glow{0%{filter:drop-shadow(0 0 6px rgba(124,92,255,0.6))}50%{filter:drop-shadow(0 0 16px rgba(33,212,253,0.18))}100%{filter:drop-shadow(0 0 6px rgba(124,92,255,0.6))}}
+
+    /* form */
+    input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">
+        <div class="logo glow">SA</div>
+        <div>
+          <div style="font-weight:700">SmartAI Hub</div>
+          <div class="small">AI services for growth & automation</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a class="small" href="#services">Services</a>
+        <a class="small" href="#pricing">Pricing</a>
+        <a class="small" href="#contact">Contact</a>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Smart AI tools & custom solutions for businesses</h1>
+        <p class="lead">From content that converts to intelligent chatbots and visual generation — we deliver production-ready AI services tailored to your needs.</p>
+        <div class="flex hero-cta">
+          <button class="btn" onclick="requestDemo()">Request a Demo</button>
+          <button style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;color:var(--muted)" onclick="openPlayground()">Try Playground</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div style="font-weight:700">99.9%</div>
+            <div class="small">Uptime & reliability</div>
+          </div>
+          <div class="stat">
+            <div style="font-weight:700">200+</div>
+            <div class="small">Successful projects</div>
+          </div>
+          <div class="stat">
+            <div style="font-weight:700">Fast</div>
+            <div class="small">Integration & deployment</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <h3>Quick demo — Chatbot</h3>
+          <p class="muted">A simple client-side chatbot mock (no backend). Use it to preview conversational flows.</p>
+          <div style="margin-top:12px">
+            <div id="chat" style="height:200px;overflow:auto;padding:8px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));">
+              <div class="small" style="opacity:0.8">Bot: Hi — ask me about SmartAI Hub services.</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="msg" placeholder="Type message" />
+              <button class="btn" onclick="sendMsg()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Play with images</h3>
+          <p class="muted">Generate idea prompts & preview generated art concepts — export ready for designers.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <input id="imgPrompt" placeholder="e.g. futuristic city at dusk" />
+            <button style="padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)" onclick="previewImage()">Preview</button>
+          </div>
+          <div id="imgPreview" style="margin-top:12px;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#071025,#081627);height:140px;display:flex;align-items:center;justify-content:center;color:var(--muted)">Preview area</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <h2>Our Services</h2>
+      <p class="muted">End-to-end AI services — build, integrate, and scale.</p>
+      <div class="grid">
+        <div class="card">
+          <div style="font-size:22px;">✍️ Content Generation</div>
+          <h3>Marketing content & automation</h3>
+          <div class="muted">Blogs, ads, social posts, video scripts, SEO-friendly content, and automated content pipelines.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:22px;">🤖 Chatbots</div>
+          <h3>Conversational agents</h3>
+          <div class="muted">Customer support bots, lead collectors, product recommenders, multilingual assistants.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:22px;">🖼️ Image Generation</div>
+          <h3>Creative visuals & assets</h3>
+          <div class="muted">Brand assets, product mockups, campaign images, and on-demand creative variants.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:22px;">📊 Data Analysis</div>
+          <h3>Insights & ML models</h3>
+          <div class="muted">Data cleaning, dashboards, forecasting, model building and deployment.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:22px;">🎙️ Voice AI</div>
+          <h3>Speech & voice automation</h3>
+          <div class="muted">Text-to-speech, voice bots, call automation, voice analytics.</div>
+        </div>
+        <div class="card">
+          <div style="font-size:22px;">🔒 Security & Compliance</div>
+          <h3>Privacy-first integrations</h3>
+          <div class="muted">Data governance, secure deployment, and API access control.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2>Pricing</h2>
+      <p class="muted">Transparent plans to suit startups and enterprises.</p>
+      <div class="pricing">
+        <div class="card">
+          <h3>Starter</h3>
+          <div class="muted">Best for small projects</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">₹5,999 / month</div>
+          <ul class="small" style="margin-top:10px">
+            <li>Content templates & small chatbot</li>
+            <li>5K image credits</li>
+            <li>Email support</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Choose</button></div>
+        </div>
+        <div class="card">
+          <h3>Business</h3>
+          <div class="muted">Scale with integrations</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">₹24,999 / month</div>
+          <ul class="small" style="margin-top:10px">
+            <li>Custom models & analytics</li>
+            <li>Priority support</li>
+            <li>API access</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Choose</button></div>
+        </div>
+        <div class="card">
+          <h3>Enterprise</h3>
+          <div class="muted">Custom SLAs & deployment</div>
+          <div style="font-weight:700;font-size:20px;margin-top:8px">Contact us</div>
+          <ul class="small" style="margin-top:10px">
+            <li>On-prem or private cloud</li>
+            <li>Dedicated engineering & SRE</li>
+            <li>Compliance & audits</li>
+          </ul>
+          <div style="margin-top:12px"><button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact & Request a Demo</h2>
+      <p class="muted">Tell us about your project and we'll get back within 1 business day.</p>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div class="card">
+          <form onsubmit="submitForm(event)">
+            <label class="small">Name</label>
+            <input id="name" required />
+            <label class="small" style="margin-top:8px">Email</label>
+            <input id="email" type="email" required />
+            <label class="small" style="margin-top:8px">Company / Project</label>
+            <input id="company" />
+            <label class="small" style="margin-top:8px">Message</label>
+            <textarea id="message" rows="4"></textarea>
+            <div style="margin-top:12px"><button class="btn" type="submit">Send Request</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Office</h3>
+          <div class="muted">Remote-first • India</div>
+          <div style="margin-top:12px">
+            <div class="small">Email: hello@smartaihub.example</div>
+            <div class="small">Phone: +91 90000 00000</div>
+            <div class="small" style="margin-top:8px">We build secure integrations and provide custom quotes for enterprise needs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div>© <strong>SmartAI Hub</strong> — Built with AI & care.</div>
+        <div class="small">Terms • Privacy • Status</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function sendMsg(){
+      const msg = document.getElementById('msg');
+      if(!msg.value) return;
+      const chat = document.getElementById('chat');
+      const user = document.createElement('div'); user.textContent = 'You: ' + msg.value; user.style.marginTop='8px'; user.style.fontWeight='600';
+      chat.appendChild(user); chat.scrollTop = chat.scrollHeight;
+      // simple mock reply
+      setTimeout(()=>{
+        const bot = document.createElement('div'); bot.textContent = 'Bot: Thanks! We will contact you about "' + msg.value.slice(0,80) + '"'; bot.style.opacity='0.95'; bot.style.marginTop='6px'; chat.appendChild(bot); chat.scrollTop = chat.scrollHeight;
+      },600);
+      msg.value='';
+    }
+    function previewImage(){
+      const p = document.getElementById('imgPrompt').value.trim();
+      const box = document.getElementById('imgPreview');
+      if(!p){box.textContent='Type a prompt to preview.';return}
+      // local mock preview: show prompt text and an abstract SVG
+      box.innerHTML = '<div style="text-align:center;padding:12px"><svg width="220" height="110" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="110" rx="10" fill="#071025" stroke="rgba(255,255,255,0.03)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Preview:\n'+escapeHtml(p).slice(0,70)+'</text></svg></div>';
+    }
+    function escapeHtml(s){return s.replace(/[&<>\"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]})}
+    function submitForm(e){e.preventDefault();const name=document.getElementById('name').value;const email=document.getElementById('email').value;alert('Thanks '+name+' — we received your request. (This demo page does not actually send emails)');}
+    function requestDemo(){document.getElementById('contact').scrollIntoView({behavior:'smooth'});}
+    function openPlayground(){alert('Playground: This demo is local-only. Integrate with AI APIs to enable live inference.');}
+  </script>
+</body>
+</html>
